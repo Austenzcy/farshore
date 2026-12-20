@@ -1,0 +1,59 @@
+远岸 · V0.11　 /　 数据与素材署名
+
+- 采用 [JPL Horizons](https://ssd-api.jpl.nasa.gov/doc/horizons.html) 在 2026 年 1 月 1 日 TDB 的密切轨道根数，按固定椭圆传播。船体采用单中心引力与分段圆锥曲线近似。初始星历、地球画面布光和游戏进度独立。小天体缺测质量、自转等存在估算。详见源码包 catalogwork/README.md。
+- [WGS 84](https://earth-info.nga.mil/?action=wgs84&dir=wgs84) 地球参数按平均球面近似。地形来自 [NASA Earth Observatory · Jesse Allen / GEBCO](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/)。地球昼夜、云层、海面、恒星背景和多颗行星纹理采用 [Solar System Scope](https://www.solarsystemscope.com/textures/) 的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 素材，做了缩放、提取通道、压缩、重着色及混合。
+- 轨道视角的月球来自 [NASA SVS · CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/)，火星高程来自 [MGS MOLA](https://pds-geosciences.wustl.edu/missions/mgs/megdr.html)。完整影像署名见 worldwork/README.md。接地地形按坐标生成，局部岩块和建筑没有逐面碰撞。阻力、热流和损伤均为简化模型，上升脱离简化大气层后按真空处理。具体说明和大气资料见 groundwork/README.md。
+- 近邻星图取 [OpenStax Astronomy 附录 I](https://www.theexpertta.com/book-files/OpenStaxAstronomy/Openstax%20Astronomy%20Appendix%20I_pg1167%20-%201170.pdf#page=1) 的近似 J2000 赤道坐标与光年距离，双星在系统尺度合并。交互设计查阅了[星图操作资料](https://wikiwiki.jp/dsp/%E6%98%9F%E5%9B%B3)与[玩家缩放体验](https://steamcommunity.com/app/1366540/discussions/0/3109143950421126370/)。地图、模型和控制逻辑在本项目中实现。
+
+# 近景天体数据、制作与署名
+
+网页使用本地素材。行星表面图用于游戏近景，原始科研地图可在下列来源中取得。截图、光照、云带与彗尾均在浏览器中实时合成。
+
+## 太阳、行星与环
+
+太阳、水星、金星的云层与表面、火星、木星、土星及其环、天王星、海王星和银河背景纹理由 [Solar System Scope](https://www.solarsystemscope.com/textures/) 提供，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。经重采样、压缩、通道提取、程序着色与细节混合后使用。土星环使用环形纹理的径向颜色与透明度绘制，并计算环投向行星的阴影及行星投向环的阴影。天王星、海王星的稀薄环为简化视觉示意。太阳图像用于表现表面活动，日冕采用程序化效果。
+
+- 火星高程出自 NASA PDS Geosciences Node 的 [Mars Global Surveyor MOLA MEGDR](https://pds-geosciences.wustl.edu/missions/mgs/megdr.html)，取 [16 像素每度的全球地形产品](https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/) 中的 megt90n000eb.img。输入为 5760 × 2880 的有符号大端米制高程。水平平移半幅以经度 0° 为中心，量化范围为 −8500 至 22500 米。
+- 月球数据出自 NASA Scientific Visualization Studio 的 [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/)。使用 LROC 的 2025 版 lroc_color_16bit_srgb_4k.tif 颜色图，以及 LOLA 的 ldem_16_uint.tif 高程图。影像由 Ernie Wright（USRA）制作，科学支持为 Noah Petro（NASA/GSFC），原始数据来自 LRO 相机和激光高度计团队。高程换算按 0.5 米一个整数单位，减去 10000 米，再量化至 −11000 到 11000 米。
+- 两张高程图均以 JPEG 储存，经过有损压缩。着色器使用高程梯度求法线，并对近地表投影与掠射阴影做近似计算。小尺度碎石和陨坑细节做了程序化补充和重复采样，无法用于测绘或碰撞判定。
+
+## 卫星、谷神星、灶神星和冥王星
+
+| 天体 | 数据来源 |
+| --- | --- |
+| 木卫一 | [USGS Astropedia，Io Galileo SSI Global Color Merge Mosaic](https://astrogeology.usgs.gov/search/map/io_galileo_ssi_global_color_merge_mosaic_1km)，Planetary Data System，1024 像素预览图 |
+| 木卫二、木卫三、木卫四 | NASA 3D Resources，USGS、JPL、Caltech 的 Voyager 镶嵌图，[Europa](https://science.nasa.gov/3d-resources/jupiter-europa/)、[Ganymede](https://science.nasa.gov/3d-resources/jupiter-ganymede/)、[Callisto](https://science.nasa.gov/3d-resources/jupiter-callisto/) |
+| 土卫一至五、土卫八 | NASA 3D Resources，JPL/Caltech，Voyager 镶嵌图，[Mimas](https://science.nasa.gov/3d-resources/saturn-mimas/)、[Enceladus](https://science.nasa.gov/3d-resources/saturn-enceladus/)、[Tethys](https://science.nasa.gov/3d-resources/saturn-tethys/)、[Dione](https://science.nasa.gov/3d-resources/saturn-dione/)、[Rhea](https://science.nasa.gov/3d-resources/saturn-rhea/)、[Iapetus](https://science.nasa.gov/3d-resources/saturn-iapetus/) |
+| 天王星五颗大卫星、海卫一 | NASA 3D Resources，USGS、Tammy Becker、JPL/Caltech 的 Voyager 镶嵌图，[Ariel](https://science.nasa.gov/3d-resources/uranus-ariel/)、[Umbriel](https://science.nasa.gov/3d-resources/uranus-umbriel/)、[Titania](https://science.nasa.gov/3d-resources/uranus-titania/)、[Oberon](https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/image/uranus---oberon/Uranus%20-%20Oberon.jpg)、[Miranda](https://science.nasa.gov/3d-resources/uranus-miranda/)、[Triton](https://science.nasa.gov/3d-resources/neptune-triton/) |
+| 谷神星 | [Ceres Dawn FC Global Mosaic](https://astrogeology.usgs.gov/search/map/ceres_dawn_fc_global_mosaic_400m)，USGS Astrogeology Science Center，Dawn FC 全球镶嵌图，重采样至 3072 × 1536 |
+| 灶神星 | [Vesta Dawn FC HAMO Global Mosaic](https://astrogeology.usgs.gov/search/map/vesta_dawn_fc_hamo_global_mosaic_60m)，Dawn Team，1024 像素预览图 |
+| 冥王星 | [Pluto Global Color Map](https://science.nasa.gov/resource/pluto-global-color-map/)，NASA / JHUAPL / SwRI 的 New Horizons 彩色镶嵌图 |
+
+部分 Voyager 及 New Horizons 地图覆盖不全，图中空白区域由程序模拟填补。卫星表面颜色经过调整，存在可见的覆盖边缘与分辨率差异。未列出的卫星和小天体使用程序化外观。小行星与彗核的轮廓、局部地貌，以及部分矮行星的外观使用近似形状。除灶神星等拥有对应地图的对象外，不规则岩石借用了缩放后的谷神星表面纹理与合成细节。彗发、离子尾与尘尾为便于近距离观察的缩尺效果，按反太阳方向投影，未求解尘粒动力学、挥发质量或逐日活动强度。地貌着色和尾迹不会改变轨道计算。
+
+
+人物与二维场景由 imagegen 生成，剧情使用 Qwen3-TTS 合成语音。
+
+Three.js
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
