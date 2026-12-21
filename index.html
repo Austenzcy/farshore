@@ -12,10 +12,10 @@ World mosaics NASA / JPL-Caltech / USGS / Voyager / New Horizons, credits and so
 Ephemerides JPL Horizons. Stellar chart adapted from OpenStax Astronomy, Appendix I, CC BY 4.0.
 Music and spacecraft models created for this project. Three.js MIT license included in the runtime and credits.txt.
 -->
-<meta name="theme-color" content="#040a12"><title>远岸 · 第十三个泊位　V0.17</title>
+<meta name="theme-color" content="#040a12"><title>远岸 · 第十三个泊位　V0.18</title>
 <meta name="description" content="远岸 · 第十三个泊位。驾驶雨燕飞出临光环港，学习变轨，在地月之间寻找失联那晚的线索。桌面键鼠与 WebGL 2。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2062%2062%22%3E%3Cpath%20fill%3D%22%23FCFDFB%22%20d%3D%22M8%2049%2033%205%2039%2017%2020%2043ZM24%2048%2039%2025%2051%2047%2040%2044%2037%2037Z%22%2F%3E%3Cpath%20d%3D%22M3%2050Q26%2049%2060%2011C43%2037%2027%2052%205%2055Z%22%20fill%3D%22%23ffae53%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M43%2043%2054%2053%2049%2042Z%22%2F%3E%3C%2Fsvg%3E">
-<link rel="preload" as="script" href="./flight-ef1c1713e318.min.js">
+<link rel="preload" as="script" href="./flight-a5a70cf7f0f0.min.js">
 <link rel="preload" as="image" href="./media/day-88ab060b6e7d.jpg">
 <link rel="preload" as="image" href="./media/cloud-c792eca22898.jpg">
 <link rel="preload" as="image" href="./media/night-9894e83a585a.jpg">
@@ -644,6 +644,22 @@ body:has(#cmPilot:not([hidden])) #mission{display:none}
 @media(max-width:900px){#cmPilot{font-size:12px;max-width:47vw;padding-left:8px;gap:6px}}
 body:has(#cmPilot:not([hidden])) #trail09{display:none!important}
 
+#orbitCue18{position:fixed;inset:0;pointer-events:none;z-index:14;color:#ffdc98;font-size:14px}
+#orbitCue18.direct18{background:#02080f91}
+#orbitCue18 svg,#orbitCue18 span{position:absolute;left:0;top:0}
+#orbitCue18 path{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#orbitCue18 .halo18{stroke-width:16;opacity:.26;filter:blur(4px)}
+#orbitCue18 .line18{stroke-width:5;stroke:#ffe7b2;filter:drop-shadow(0 0 5px #ffb050);animation:arcBlink18 1.4s ease-in-out infinite}
+#orbitCue18 .leader18,#orbitCue18 .arrow18{stroke-width:2.4;filter:drop-shadow(0 0 2px #051122)}
+#orbitCue18 span{background:#0b192af7;padding:8px 14px;border-radius:5px;box-shadow:inset 0 0 0 1px #ffd88a8c,0 3px 20px #0005;white-space:nowrap;letter-spacing:.04em}
+body:has(#brief08:not([hidden]),#story08:not([hidden]),#modal[open]) #orbitCue18{visibility:hidden}
+@keyframes arcBlink18{50%{stroke-width:8;stroke:#fff}}
+@media(prefers-reduced-motion:reduce){#orbitCue18 .line18{animation:none}}
+/* Short windows put the lower part of the orbit behind the instructor. */
+@media(max-height:840px){
+ body[data-view=map]:has(#orbitCue18.lowArc18:not([hidden])) #lesson08:not(.compact08){top:clamp(70px,12vh,100px);bottom:auto}
+}
+
 #gFlight,#gScope{position:absolute;color:#e2eff7;z-index:6;pointer-events:auto;font-size:13px;font-weight:400}
 #gFlight{left:var(--pad,28px);top:clamp(105px,14vh,152px);width:258px;max-height:43vh;overflow:auto;border-radius:13px;padding:14px 16px;border:1px solid #b0deff38;background:linear-gradient(130deg,#07111ff5,#0b1d29d9);box-shadow:0 8px 30px #02081033;backdrop-filter:blur(18px)}
 #gFlight .gTitle{position:static;display:flex;justify-content:space-between;align-items:center;padding:0;gap:6px;font-size:15px;line-height:1.3;color:#e0f1fb;height:auto;pointer-events:auto}
@@ -997,6 +1013,10 @@ body.rewinding #lesson08{visibility:hidden}
 @media(max-width:520px){.ports10 b{grid-column:1;grid-row:3}.ports10 button{padding:9px 12px}}
 #archive10{position:fixed;bottom:clamp(86px,14vh,140px);left:50%;transform:translateX(-50%);z-index:12;padding:9px 16px;font-size:13px;background:#051927ea;color:#b4f7ea;border:1px solid #70d9cc57;border-radius:6px;animation:incoming08 .35s ease-out;pointer-events:none}
 
+#course09.chapter18{border-left-color:#ffc679;animation:chapterSignal18 1.3s ease-in-out 4}
+@keyframes chapterSignal18{40%{box-shadow:0 0 0 1px #ffc575ef,0 0 26px #ffb96460;filter:brightness(1.38)}}
+@media(prefers-reduced-motion:reduce){#course09.chapter18{animation:none}}
+
 #transition.transferring{
  z-index:64;pointer-events:auto;animation:none;cursor:progress;
  background:radial-gradient(ellipse at 50% 46%,#112636 0%,#071420 27%,#030a12 59%,#01050b 100%);
@@ -1111,7 +1131,7 @@ body:has(#modal[open]) #gift11{display:none}
  #cab11 .cabHint span{margin-left:.78em}
 }
 
-/* A flight key never intercepts clicks, dims the ship or pauses the simulation. */
+/* Compact prompts remain non-modal after the four introductory lessons. */
 #flightKey11{
  position:fixed;z-index:13;left:50%;top:50%;pointer-events:none;
  display:flex;flex-direction:column;align-items:center;gap:10px;
@@ -1165,6 +1185,28 @@ body .cue11:is(button,input,select),body:has(#lesson08:not([hidden])) #depart{
  #flightKey11{top:37%}
 }
 
+/* Highlight the existing control without reparenting it or stealing focus. */
+#focus18{position:fixed;pointer-events:none;z-index:13;border-radius:8px;box-shadow:0 0 0 200vmax rgba(1,6,14,.67);outline:1px solid #fbd18f}
+#focus18:before{content:"";position:absolute;inset:-1px;border:2px solid #ffdc93;border-radius:8px;animation:flightPulse18 1.18s ease-out infinite}
+@keyframes flightPulse18{0%{transform:scale(1);opacity:.98;box-shadow:0 0 0 0 #ffc26f}85%,100%{opacity:0;box-shadow:0 0 0 7px #ffc26f00;transform:scale(1.055,1.22)}}
+#openPort18{position:fixed;z-index:15;right:var(--pad);top:var(--rail10);border-radius:9px;background:linear-gradient(115deg,#142b3f,#091725f7);border:1px solid #739aad5e;border-top:2px solid #ffca80;padding:18px 22px 16px;display:flex;align-items:flex-end;gap:16px;color:#d9edf8;box-shadow:0 6px 20px #0007}
+#openPort18 small{display:block;font-size:12px;color:#f8c886;letter-spacing:.08em}
+#openPort18 strong{display:block;font-size:16px;margin:10px 0;font-weight:550;line-height:1.5}
+#openPort18 span{font-size:13px;color:#afcada}
+#openPort18 button{pointer-events:auto;border:1px solid #7fa5be56;border-radius:5px;padding:6px 11px;font-size:13px;color:#b8cedc}
+#openPort18 kbd{padding:2px 5px;background:#2f4557;border-radius:4px;color:white}
+body:has(#openPort18:not([hidden])) :is(#trail09,#gift11){visibility:hidden}
+body:has(#modal[open],#brief08:not([hidden]),#story08:not([hidden]),#chapter13,#title:not([hidden])) :is(#openPort18,#focus18){visibility:hidden}
+body:has(#openPort18:not([hidden])) #shop07{display:inline-flex;align-items:center}
+body[data-strict18] #veil08{mask-image:none;background:#030b16a6}
+body[data-strict18] #key08{padding:0 12vw}
+body[data-strict18] #key08 strong{margin-top:1.1em}
+body[data-strict18] #key08 p:empty{display:none}
+body[data-strict18] #flightKey11{display:none}
+body[data-strict18] #cta08.cue11{animation:confirmPulse18 1.36s ease-in-out infinite!important}
+@keyframes confirmPulse18{46%{background:#326270;color:white;box-shadow:0 0 16px #94ebef92}}
+@media(prefers-reduced-motion:reduce){#focus18:before,body[data-strict18] #cta08.cue11{animation:none!important}}
+
 #shop07.errandMark12{position:relative;outline:1px solid #ffcf86;outline-offset:2px;color:#ffdb9e;animation:cue11 .74s ease-out 3}
 #shop07.errandMark12:after{content:"U";position:absolute;right:-6px;top:-8px;padding:2px 5px;font:600 12px var(--mono);background:#ffca80;color:#101a25;border-radius:4px;text-shadow:none}
 /* Leave room for the 46 px optional objective and the task rail's 7 px gap. */
@@ -1187,6 +1229,80 @@ body[data-view=chase]:has(#trail09:not([hidden]) #buy12:not([hidden])) :is(#posi
  #errand12 div{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){#shop07.errandMark12{animation:none}}
+/* Active instruction in the shipyard. The modal itself locks the world,
+   native disabled attributes lock other commands, the shade is visual only. */
+#modInner:has(.portStep17){position:relative;isolation:isolate}
+#modInner:has(.portStep17)::after{position:absolute;content:"";inset:0;z-index:2;background:#02060c82;pointer-events:none}
+#modInner:has(.portStep17) :is(.portStep17,h2,#errand12,.ledger:has(.portStep17)>div,.packet14:has(.portStep17),.detail14:has(.portStep17),.showroom18:has(.portStep17)){position:relative;z-index:3}
+#modInner:has(.portStep17) #errand12{position:sticky;top:0;z-index:4;box-shadow:0 2px 9px #050c15a8}
+#modInner:has(.portStep17) button:disabled{opacity:.78}
+#modInner:has(.portStep17) button.portStep17{scroll-margin-block-start:110px;scroll-margin-block-end:24px}
+#modInner .craft09 aside{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+#modInner .craft09 aside small{margin:0;font-size:12px}
+#modInner .craft09 aside small.online{color:#8ae9c4}
+#modInner .craft09 aside button{min-width:106px;padding:6px 11px}
+#modal:has(.showroom18){width:min(1050px,95vw)!important;max-width:95vw}
+#modInner .back18{font-size:13px;color:#b4c6d6;padding:4px 0;margin:0 0 13px}
+#modInner .back18:enabled:hover{color:white}
+.showroom18{display:grid;grid-template-columns:1.43fr 1fr;gap:clamp(17px,2vw,30px);align-items:stretch}
+.studio18{min-height:320px;position:relative;isolation:isolate;overflow:hidden;border-radius:8px;border:1px solid #81bce342;background:radial-gradient(ellipse at 45% 40%,#254964 0%,#142a3b 36%,#081927 69%,#08121e 100%)}
+.studio18::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#abe4ff0a 1px,transparent 1px),linear-gradient(90deg,#abe4ff0a 1px,transparent 1px);background-size:32px 32px;background-position:center}
+.studio18::after{content:"";position:absolute;inset:7% 16%;border:1px dashed #99d2f12d;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,transparent 88%,#83b2ce1c 89%,transparent 89.5%)}
+.turntable18,.turntable18 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.turntable18:focus-visible{outline:1px solid #c5eafb;outline-offset:-2px}
+.turntable18 canvas:active{cursor:grabbing}
+.turntable18 img{width:100%;height:100%;object-fit:contain}
+.plate18,.orbit18{position:absolute;pointer-events:none;font:12px var(--mono);text-shadow:0 1px 5px #0008;color:#9ab2c9;letter-spacing:.12em}
+.plate18{top:17px;left:18px}
+.plate18 b{font-size:14px;color:var(--trim)}
+.orbit18{bottom:15px;right:16px;color:#b8d2e3;font-family:system-ui}
+.name18{display:flex;gap:13px;align-items:baseline}
+.name18 h3{margin:4px 0 0;font-size:24px;letter-spacing:.12em;font-weight:540;color:var(--trim)}
+.name18 span{font-size:13px;color:#acc4d6}
+#modInner .facts18 p{margin:12px 0 19px;line-height:1.85;color:#c6d7e2}
+.facts18 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+.facts18 dl div{border-top:1px solid #7cacc430;padding:10px 0}
+.facts18 dt{color:#8ca8be;font-size:12px;letter-spacing:.1em}
+.facts18 dd{margin-top:5px;text-align:left;font:500 16px var(--mono);letter-spacing:.02em}
+.facts18 footer{border-top:1px solid #7cacc430;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:15px}
+.facts18 footer small{display:block;font-size:12px;color:#b2c2d3}
+.facts18 footer b{font:600 20px var(--mono);color:#ffcb87}
+.facts18 footer button{font-size:14px;min-height:46px;padding-inline:19px}
+#modInner .purchase18{position:relative;isolation:isolate;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-weight:570;transition:color .12s,box-shadow .12s}
+#modInner .purchase18>span{pointer-events:none}
+#modInner .purchase18:active{transform:none}
+#modInner .holding18{color:#fff6d9;border-color:#ffcc79;box-shadow:0 0 14px #f9b53040;background-color:#3a2716}
+#modInner .holding18 span:last-child{text-shadow:0 1px 4px #160f02}
+.fill18{z-index:-1;display:none;position:absolute;left:0;top:0;bottom:0;width:var(--progress,0%);background:linear-gradient(95deg,#a34a1f 0%,#c47428 88%,#ffca74 100%)}
+.holding18 .fill18{display:block}
+.fill18::after{position:absolute;content:"";right:-1px;top:0;width:2px;height:100%;background:#fff6c7;box-shadow:0 0 8px 2px #ffcf6c,0 0 21px #ffac2b}
+.fill18 i{position:absolute;right:0;background:#fffbe0;height:2px;width:2px;border-radius:50%;box-shadow:0 0 4px 1px #ffe9a4;animation:embers18 .48s linear infinite}
+.fill18 i:nth-child(5n){height:1px;width:6px}
+@keyframes embers18{
+ from{opacity:0;transform:translate(4px,0) scale(.35)}
+ 23%,49%{opacity:1}
+ to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.6)}
+}
+@media(prefers-reduced-motion:reduce){.fill18 i{display:none}}
+@media(max-width:780px){
+ .showroom18{grid-template-columns:1fr}
+ .studio18{min-height:clamp(212px,41vh,335px)}
+ .facts18 dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 11px}
+ .facts18 dd{font-size:14px}
+ .facts18 dt{font-size:11px;letter-spacing:.04em}
+ #modInner .facts18 p{margin:9px 0}
+ #modInner .craft09 aside button{min-width:80px}
+ #modInner .craft09 aside small{font-size:11px}
+}
+@media(max-width:430px){.facts18 dl{grid-template-columns:repeat(2,minmax(0,1fr))}.facts18 footer button{width:100%}}
+@media(max-height:790px){
+ #modal:has(.showroom18) #modInner{padding-block:16px}
+ #modal:has(.showroom18) :is(h2,#errand12,#workNav,.back18){margin-block:0 10px}
+ #modal:has(.showroom18) #errand12{font-size:13px;padding-block:7px}
+ .facts18 dl div{padding:7px 0}
+ .facts18 footer{padding-top:9px}
+ #modInner .facts18 p{margin-block:6px 11px;line-height:1.65}
+}
 
 #trail09 #buy12{display:flex;align-items:center;gap:10px;line-height:1.45;min-height:46px;height:auto;white-space:normal;text-align:left;background:linear-gradient(105deg,#0e2433ef,#0b1523de);border:1px solid #78d3db59;border-radius:9px;padding:11px 15px;color:#e7f6ff}
 #trail09 #buy12:before{display:none}
@@ -1413,7 +1529,8 @@ body #transition.transferring{z-index:2500}
 @keyframes ringBar15{0%{transform:scaleX(0)}98%{opacity:1}100%{transform:scaleX(1);opacity:0}}
 #chapter13 .dockFilm15{position:absolute;inset:0;background-size:cover;background-position:center;overflow:hidden;cursor:default}
 #chapter13 .dockFilm15.sweep15{animation:flashDock15 .38s ease-out}
-#chapter13 .dockFilm15 video{display:block;width:100%;height:100%;object-fit:contain;background:#010408}
+#chapter13 .dockFilm15 video{display:block;position:absolute;left:50%;top:50%;width:min(100vw,224vh);height:auto;aspect-ratio:16/9;transform:translate(-50%,-50%);clip-path:inset(10.5% 0);background:#010408}
+#chapter13 .dockFilm15.sweep15:before{content:"";position:absolute;inset:0;background:#010408;opacity:var(--aperture,1)}
 #chapter13 .dockFilm15 video[hidden]{display:none}
 #chapter13 .dockFilm15 button{position:absolute;left:50%;top:85%;padding:0;width:clamp(74px,7.5vw,168px);height:10vh;transform:translate(-50%,-50%);background:none;border:none;box-shadow:none;color:white;animation:appear15 .49s both}
 #chapter13 .dockFilm15 button canvas{inset:0 auto auto 10%;width:80%;height:auto;transform:translateY(-26%) perspective(500px) rotateX(67deg) rotateZ(-14deg);box-shadow:0 4px 2px #000c,0 2px 0 3px #a49571;filter:brightness(.74) saturate(.78)}
@@ -1423,23 +1540,26 @@ body #transition.transferring{z-index:2500}
 @keyframes flashDock15{from{filter:brightness(1.85) saturate(.36) blur(1px)}to{filter:brightness(1)}}
 @keyframes breathe15{50%{transform:translate(-50%,-50%) scale(1.31);box-shadow:0 0 15px #c3e3ff99}}
 
-#repair15{padding:9px 0 1px;margin-top:9px;border-top:1px solid #b2d5e02e}
-#repair15 .service-row{display:grid;grid-template-columns:2.6em minmax(42px,1fr) 100px;align-items:center;gap:9px;height:23px;font-size:12px;color:#dbeaf2;animation:serviceIn .25s ease-out}
-#repair15 .service-row[hidden],#repair15 .checked small,#repair15 .service-row:not(.checked) b{display:none}
-#repair15 .service-track{height:3px;border-radius:3px;background:#e5756d96;overflow:hidden}
-#repair15 i{display:block;width:100%;height:100%;transform-origin:left;background:#77edb2;transition:transform .11s linear}
-#repair15 small{text-align:right;color:#cfe0ea;font:11px var(--mono);white-space:nowrap}
-#repair15 .locked,#repair15 .locked small{color:#94a1ac}
-#repair15 .locked .service-track{background:#81919f63}
-#repair15 .locked i{visibility:hidden;transition:none}
-#repair15 b{display:flex;align-items:center;justify-content:flex-end;gap:5px;color:#8af6bf;letter-spacing:.06em}
-#repair15 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#repair15 .checked circle{transform-origin:center;transform:rotate(-90deg);stroke-dasharray:60;animation:serviceCircle .34s ease-in-out both}
-#repair15 .checked path{transform-origin:center;animation:serviceTick .24s .28s cubic-bezier(.2,.9,.42,1.5) both}
+:is(#repair15,#departGauge18){padding:9px 0 1px;margin-top:9px;border-top:1px solid #b2d5e02e}
+:is(#repair15,#departGauge18) .service-row{display:grid;grid-template-columns:2.6em minmax(42px,1fr) 100px;align-items:center;gap:9px;height:23px;font-size:12px;color:#dbeaf2;animation:serviceIn .25s ease-out}
+:is(#repair15,#departGauge18) .service-row[hidden],:is(#repair15,#departGauge18) .checked small,:is(#repair15,#departGauge18) .service-row:not(.checked) b{display:none}
+:is(#repair15,#departGauge18) .service-track{height:3px;border-radius:3px;background:#e5756d96;overflow:hidden}
+:is(#repair15,#departGauge18) i{display:block;width:100%;height:100%;transform-origin:left;background:#77edb2;transition:transform .11s linear}
+:is(#repair15,#departGauge18) small{text-align:right;color:#cfe0ea;font:11px var(--mono);white-space:nowrap}
+:is(#repair15,#departGauge18) .locked,:is(#repair15,#departGauge18) .locked small{color:#94a1ac}
+:is(#repair15,#departGauge18) .locked .service-track{background:#81919f63}
+:is(#repair15,#departGauge18) .locked i{visibility:hidden;transition:none}
+:is(#repair15,#departGauge18) b{display:flex;align-items:center;justify-content:flex-end;gap:5px;color:#8af6bf;letter-spacing:.06em}
+:is(#repair15,#departGauge18) svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(#repair15,#departGauge18) .checked circle{transform-origin:center;transform:rotate(-90deg);stroke-dasharray:60;animation:serviceCircle .34s ease-in-out both}
+:is(#repair15,#departGauge18) .checked path{transform-origin:center;animation:serviceTick .24s .28s cubic-bezier(.2,.9,.42,1.5) both}
 @keyframes serviceIn{from{opacity:0;transform:translateY(-3px)}}
 @keyframes serviceCircle{from{stroke-dashoffset:59}to{stroke-dashoffset:0}}
 @keyframes serviceTick{from{transform:scale(0)}to{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){#repair15 *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){:is(#repair15,#departGauge18) *{animation:none!important;transition:none!important}}
+#departGauge18 .service-row{grid-template-columns:2.8em minmax(30px,1fr) 116px}
+#departGauge18 .leaving18{animation:gauge18 .68s ease-in forwards}
+@keyframes gauge18{0%,61%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-11px)}}
 
 </style></head>
 <body data-view="chase">
@@ -1529,6 +1649,6 @@ body #transition.transferring{z-index:2500}
 <div id="toast" hidden></div>
 <dialog id="modal"><div id="modInner"></div></dialog>
 <div id="loader"><svg><use href="#brand"/></svg><strong>远岸</strong><div>F A R　S H O R E</div><span><b id="fill"></b></span><small id="loading">正在载入飞行系统</small><p style="font:13px/1.65 system-ui;color:#96b2c5;letter-spacing:.07em;text-align:center;max-width:85vw;margin:10px 0 0">首次加载需要下载地球纹理<br>建议使用桌面浏览器、键盘和鼠标</p></div>
-<script>window.__atlas={"bureau":"./media/bureau-f5482f4bfe99.png","cloud":"./media/cloud-c792eca22898.jpg","day":"./media/day-88ab060b6e7d.jpg","height":"./media/height-441e69125118.jpg","linche":"./media/linche-1cceb75e65bf.png","night":"./media/night-9894e83a585a.jpg","ocean":"./media/ocean-d8fb05ad4614.jpg","shen":"./media/shen-53f6d787a20b.png","stars":"./media/stars-2aacd9b4d6a8.jpg","taxi":"./media/taxi-4509c5a3fff8.png","zhou":"./media/zhou-96a3b24858de.png","ariel":"./media/ariel-2210ba472192.jpg","callisto":"./media/callisto-f5f0bf4683c3.jpg","ceres":"./media/ceres-fa9bfba373d9.jpg","dione":"./media/dione-e96f1bf2d55b.jpg","enceladus":"./media/enceladus-4b74bcf0de10.jpg","europa":"./media/europa-e2c42eff86c5.jpg","ganymede":"./media/ganymede-fe45b7e96696.jpg","iapetus":"./media/iapetus-297ce44c8a7c.jpg","io":"./media/io-d722a545c929.jpg","jupiter":"./media/jupiter-8eef90aaacc4.jpg","mars":"./media/mars-02dcefe42659.jpg","marsh":"./media/marsh-d897faca8591.jpg","mercury":"./media/mercury-66e6efa0e496.jpg","mimas":"./media/mimas-b67e96e5b418.jpg","miranda":"./media/miranda-218d691329f3.jpg","moon":"./media/moon-9c7e05210a71.jpg","moonh":"./media/moonh-6dff2547b951.jpg","neptune":"./media/neptune-b1eb0b59eab2.jpg","oberon":"./media/oberon-94287af2ee90.jpg","pluto":"./media/pluto-0b2d07848a77.jpg","rhea":"./media/rhea-7aedcf61bb9f.jpg","rings":"./media/rings-707c24470b29.png","saturn":"./media/saturn-86b694d7d7c4.jpg","sun":"./media/sun-649bb70b434e.jpg","tethys":"./media/tethys-e0646b9c2020.jpg","titania":"./media/titania-4f222c018f80.jpg","triton":"./media/triton-d135ae7157de.jpg","umbriel":"./media/umbriel-d4496d88a887.jpg","uranus":"./media/uranus-839e2a896185.jpg","venus":"./media/venus-2133e5197085.jpg","venusground":"./media/venusground-2a04f6b64b5b.jpg","vesta":"./media/vesta-17f0f6d466c1.jpg","tone0":"./media/tone0-a25fcc04693b.mp3","tone1":"./media/tone1-6161fd65340a.mp3","tone2":"./media/tone2-f35e5b5b0cbd.mp3","tone3":"./media/tone3-6fc5c0d3a91c.mp3","tone4":"./media/tone4-cc957c143fa2.mp3","tone5":"./media/tone5-69dd2a118ec6.mp3","lin0":"./media/lin0-e7c2d66fd580.mp3","lin1":"./media/lin1-e59692d534c2.mp3","lin10":"./media/lin10-6ba387a08dda.mp3","lin11":"./media/lin11-05915c3577d2.mp3","lin12":"./media/lin12-2e7e8d397311.mp3","lin13":"./media/lin13-d3b8ac053f74.mp3","lin14":"./media/lin14-09257fad7e70.mp3","lin15":"./media/lin15-1fbfe403b2f5.mp3","lin16":"./media/lin16-35178bc56bea.mp3","lin17":"./media/lin17-217f76622bcc.mp3","lin18":"./media/lin18-a45686199796.mp3","lin19":"./media/lin19-c37f8f1be09f.mp3","lin2":"./media/lin2-95b4ed90f450.mp3","lin20":"./media/lin20-67b9c6d030cc.mp3","lin21":"./media/lin21-d44ef90471a1.mp3","lin22":"./media/lin22-eb44a118173e.mp3","lin23":"./media/lin23-232bbebc8184.mp3","lin24":"./media/lin24-edfe13530659.mp3","lin25":"./media/lin25-45d7ca7cef76.mp3","lin26":"./media/lin26-e3ddd9ed66c8.mp3","lin27":"./media/lin27-f54536e4880e.mp3","lin28":"./media/lin28-0a2755ca06db.mp3","lin29":"./media/lin29-77f1516f4c9b.mp3","lin3":"./media/lin3-31eaa0cc8692.mp3","lin30":"./media/lin30-bfea11a09713.mp3","lin31":"./media/lin31-d10bcbff631d.mp3","lin32":"./media/lin32-4946bb0cf793.mp3","lin33":"./media/lin33-09c6be5952be.mp3","lin34":"./media/lin34-f0362632c8c4.mp3","lin35":"./media/lin35-b6e6f315a1a5.mp3","lin36":"./media/lin36-a10c2df6e43e.mp3","lin37":"./media/lin37-9f4a5eaff6e3.mp3","lin38":"./media/lin38-b36ce8e60791.mp3","lin39":"./media/lin39-ab9ef90c8ae3.mp3","lin4":"./media/lin4-95d0121b5b68.mp3","lin40":"./media/lin40-ab4e166f0ce5.mp3","lin41":"./media/lin41-5d9d81b9cbd9.mp3","lin42":"./media/lin42-cb4c16e0e21a.mp3","lin43":"./media/lin43-a402ce954fb2.mp3","lin44":"./media/lin44-48f5f24b057b.mp3","lin45":"./media/lin45-9a83ea17a4c3.mp3","lin46":"./media/lin46-66febacfea6d.mp3","lin47":"./media/lin47-364122995fdc.mp3","lin48":"./media/lin48-01812db2c53d.mp3","lin49":"./media/lin49-505507c55fa4.mp3","lin5":"./media/lin5-68be4711e972.mp3","lin50":"./media/lin50-eb44c254ae85.mp3","lin51":"./media/lin51-5c5be0f04664.mp3","lin52":"./media/lin52-72c4805b3534.mp3","lin53":"./media/lin53-08428fdb5ee3.mp3","lin54":"./media/lin54-37692e39d15d.mp3","lin55":"./media/lin55-23c4c1030800.mp3","lin56":"./media/lin56-16657eb8f908.mp3","lin57":"./media/lin57-e480281f4a8c.mp3","lin58":"./media/lin58-45ba3e1241f9.mp3","lin59":"./media/lin59-4dbff39aa3fc.mp3","lin6":"./media/lin6-91a0bc06c4e1.mp3","lin60":"./media/lin60-bbafac190165.mp3","lin61":"./media/lin61-bf40b67d6dcb.mp3","lin62":"./media/lin62-dfcd0588f495.mp3","lin63":"./media/lin63-8a11058fed54.mp3","lin64":"./media/lin64-5ebada9e86d1.mp3","lin65":"./media/lin65-6fadf35c8ba6.mp3","lin66":"./media/lin66-4b4c11d3d39b.mp3","lin67":"./media/lin67-6f5c673fa8e6.mp3","lin68":"./media/lin68-323617775831.mp3","lin69":"./media/lin69-18971432ad61.mp3","lin7":"./media/lin7-76ac7772a27f.mp3","lin70":"./media/lin70-41b2dad3e04c.mp3","lin71":"./media/lin71-8578048e807a.mp3","lin8":"./media/lin8-5e12c5d536c9.mp3","lin9":"./media/lin9-484dac9da998.mp3","artBed":"./media/artBed-d9f23d479b4b.jpg","artDock":"./media/artDock-e526b47b62dc.jpg","artHands":"./media/artHands-2607010b3621.jpg","artJiang":"./media/artJiang-62372c3431be.jpg","artLinks":"./media/artLinks-fd598a7ff904.jpg","artMemo":"./media/artMemo-47ce14c7124a.jpg","artPhoto":"./media/artPhoto-b8bb43b0b0f4.jpg","artRescue":"./media/artRescue-d2efad1030ed.jpg","artWideBed":"./media/artWideBed-b84f052fc32a.jpg","artWideMeeting":"./media/artWideMeeting-0939e766b5d9.jpg","dockOrbit":"./media/dockOrbit-8232b1d64cf6.mp4","inhale0":"./media/inhale0-ff21d16fbf35.mp3","inhale1":"./media/inhale1-7748277e6fae.mp3","metal0":"./media/metal0-6f28826517cf.mp3","metal1":"./media/metal1-c0a03d8074e6.mp3","metal2":"./media/metal2-236ca43e9a35.mp3","metal3":"./media/metal3-fa3562ddd4d1.mp3","metal4":"./media/metal4-393510131c35.mp3","metal5":"./media/metal5-d116d70f5960.mp3","metal6":"./media/metal6-202bb8272f66.mp3","metal7":"./media/metal7-64f436a29b80.mp3","v01":"./media/v01-5b58ed872746.mp3","v02":"./media/v02-4f380a4d50a3.mp3","v03":"./media/v03-1f1e4e4b4383.mp3","v04":"./media/v04-c95d917d3324.mp3","v05":"./media/v05-a25b275362be.mp3","v06":"./media/v06-03c498f3c842.mp3","v07":"./media/v07-fc4eefd6460a.mp3","v08":"./media/v08-761779f1cb68.mp3","v09":"./media/v09-538a677d958b.mp3","v10":"./media/v10-851afaa13836.mp3","v11":"./media/v11-991ae2e3a5d7.mp3","v12":"./media/v12-eb6a150b07e3.mp3","v13":"./media/v13-32c16f5919a6.mp3","v14":"./media/v14-a9779cddd30c.mp3","v15":"./media/v15-f55d612e8191.mp3","v16":"./media/v16-4122ff475fa1.mp3","v17":"./media/v17-b1a806265cc5.mp3","v18":"./media/v18-798e0294c1a8.mp3","v19":"./media/v19-df54347c01ee.mp3","v20":"./media/v20-f377203966a0.mp3","v21":"./media/v21-7beec9fa7be4.mp3","v22":"./media/v22-dc856fb59409.mp3","v23":"./media/v23-bb4a75c6bca4.mp3","v24":"./media/v24-431aa9287fdd.mp3","v25":"./media/v25-e0db3b88bf0a.mp3","v26":"./media/v26-e18c1594b6f8.mp3","v27":"./media/v27-54bd79bb212c.mp3","v28":"./media/v28-64cde60bd52f.mp3","v29":"./media/v29-c3c6c8493201.mp3","v30":"./media/v30-e33511e51bf6.mp3","v31":"./media/v31-04516a7f97f9.mp3","v32":"./media/v32-aa4adcb7d7f5.mp3","v33":"./media/v33-cb41820593ab.mp3","v34":"./media/v34-126e8268d4ee.mp3","v35":"./media/v35-18a057919542.mp3","v36":"./media/v36-d1a210379b78.mp3","v37":"./media/v37-c5eb7b024278.mp3","v38":"./media/v38-2631856ed9dc.mp3","v39":"./media/v39-fe5824820c5e.mp3","v40":"./media/v40-74f2e24a198c.mp3","v41":"./media/v41-0c0defceddc2.mp3","v42":"./media/v42-f845f7436a69.mp3","v43":"./media/v43-d437ae97cec5.mp3","v44":"./media/v44-e47e37647f72.mp3","v45":"./media/v45-2297c4080fc7.mp3","v46":"./media/v46-0ccdddc90755.mp3","v47":"./media/v47-0237d2f6f637.mp3","v48":"./media/v48-6944085dfbc2.mp3","v49":"./media/v49-e2537c7e5a8f.mp3","v50":"./media/v50-e6d84ee08858.mp3","v51":"./media/v51-f47f335b581e.mp3","v52":"./media/v52-5ff76d82a95d.mp3","v53":"./media/v53-9b0c2dd40d29.mp3","v54":"./media/v54-659c9cecc7d6.mp3","v55":"./media/v55-8b0c0f9ba9ff.mp3","v56":"./media/v56-195f2d38d88e.mp3","v57":"./media/v57-594e336ff39a.mp3","v58":"./media/v58-35f7bed703b5.mp3","v59":"./media/v59-328c783dbff7.mp3","v60":"./media/v60-f165bb226fcb.mp3","v61":"./media/v61-923d0a9e3940.mp3","v62":"./media/v62-68711995151a.mp3","v63":"./media/v63-29b6d1cb4c8f.mp3","v64":"./media/v64-6c122d0cdf44.mp3","v65":"./media/v65-f1b9418a373b.mp3","v66":"./media/v66-67db36412772.mp3","v67":"./media/v67-9fa831184bab.mp3","v68":"./media/v68-b5f56cd28f97.mp3","v69":"./media/v69-9dbae98391b2.mp3","v70":"./media/v70-a8c115a12fed.mp3","v71":"./media/v71-94bb6f6326d6.mp3","v72":"./media/v72-b2255a4906b0.mp3","v73":"./media/v73-3a7ba84ed2a8.mp3","v74":"./media/v74-12c07cd5eca6.mp3","v75":"./media/v75-fe8be9b60324.mp3","v76":"./media/v76-c41c016e5d71.mp3","v77":"./media/v77-fb37ab49790e.mp3","v78":"./media/v78-b134a2a28c30.mp3","v79":"./media/v79-f6cd187092a9.mp3","wood0":"./media/wood0-f8448ce5099a.mp3","wood1":"./media/wood1-fef50b8a6ddf.mp3","wood2":"./media/wood2-2b1bcf7eba79.mp3","wood3":"./media/wood3-29b298ddf329.mp3","wood4":"./media/wood4-ddd3f8581d4a.mp3","wood5":"./media/wood5-2db2aca747c0.mp3","wood6":"./media/wood6-d32a94cf6fc6.mp3","wood7":"./media/wood7-6b941c5c771e.mp3"}</script>
-<script src="./flight-ef1c1713e318.min.js" onerror="document.getElementById('loading').textContent='飞行系统加载失败，请检查网络后刷新页面。'"></script>
+<script>window.__atlas={"bureau":"./media/bureau-f5482f4bfe99.png","cloud":"./media/cloud-c792eca22898.jpg","day":"./media/day-88ab060b6e7d.jpg","height":"./media/height-441e69125118.jpg","linche":"./media/linche-1cceb75e65bf.png","night":"./media/night-9894e83a585a.jpg","ocean":"./media/ocean-d8fb05ad4614.jpg","shen":"./media/shen-53f6d787a20b.png","stars":"./media/stars-2aacd9b4d6a8.jpg","taxi":"./media/taxi-4509c5a3fff8.png","zhou":"./media/zhou-96a3b24858de.png","ariel":"./media/ariel-2210ba472192.jpg","callisto":"./media/callisto-f5f0bf4683c3.jpg","ceres":"./media/ceres-fa9bfba373d9.jpg","dione":"./media/dione-e96f1bf2d55b.jpg","enceladus":"./media/enceladus-4b74bcf0de10.jpg","europa":"./media/europa-e2c42eff86c5.jpg","ganymede":"./media/ganymede-fe45b7e96696.jpg","iapetus":"./media/iapetus-297ce44c8a7c.jpg","io":"./media/io-d722a545c929.jpg","jupiter":"./media/jupiter-8eef90aaacc4.jpg","mars":"./media/mars-02dcefe42659.jpg","marsh":"./media/marsh-d897faca8591.jpg","mercury":"./media/mercury-66e6efa0e496.jpg","mimas":"./media/mimas-b67e96e5b418.jpg","miranda":"./media/miranda-218d691329f3.jpg","moon":"./media/moon-9c7e05210a71.jpg","moonh":"./media/moonh-6dff2547b951.jpg","neptune":"./media/neptune-b1eb0b59eab2.jpg","oberon":"./media/oberon-94287af2ee90.jpg","pluto":"./media/pluto-0b2d07848a77.jpg","rhea":"./media/rhea-7aedcf61bb9f.jpg","rings":"./media/rings-707c24470b29.png","saturn":"./media/saturn-86b694d7d7c4.jpg","sun":"./media/sun-649bb70b434e.jpg","tethys":"./media/tethys-e0646b9c2020.jpg","titania":"./media/titania-4f222c018f80.jpg","triton":"./media/triton-d135ae7157de.jpg","umbriel":"./media/umbriel-d4496d88a887.jpg","uranus":"./media/uranus-839e2a896185.jpg","venus":"./media/venus-2133e5197085.jpg","venusground":"./media/venusground-2a04f6b64b5b.jpg","vesta":"./media/vesta-17f0f6d466c1.jpg","tone0":"./media/tone0-a25fcc04693b.mp3","tone1":"./media/tone1-6161fd65340a.mp3","tone2":"./media/tone2-f35e5b5b0cbd.mp3","tone3":"./media/tone3-6fc5c0d3a91c.mp3","tone4":"./media/tone4-cc957c143fa2.mp3","tone5":"./media/tone5-69dd2a118ec6.mp3","lin0":"./media/lin0-e7c2d66fd580.mp3","lin1":"./media/lin1-e59692d534c2.mp3","lin10":"./media/lin10-6ba387a08dda.mp3","lin11":"./media/lin11-05915c3577d2.mp3","lin12":"./media/lin12-8293aaddbebe.mp3","lin13":"./media/lin13-d3b8ac053f74.mp3","lin14":"./media/lin14-09257fad7e70.mp3","lin15":"./media/lin15-1fbfe403b2f5.mp3","lin16":"./media/lin16-35178bc56bea.mp3","lin17":"./media/lin17-81cf86294862.mp3","lin18":"./media/lin18-a45686199796.mp3","lin19":"./media/lin19-c37f8f1be09f.mp3","lin2":"./media/lin2-95b4ed90f450.mp3","lin20":"./media/lin20-67b9c6d030cc.mp3","lin21":"./media/lin21-d44ef90471a1.mp3","lin22":"./media/lin22-eb44a118173e.mp3","lin23":"./media/lin23-232bbebc8184.mp3","lin24":"./media/lin24-edfe13530659.mp3","lin25":"./media/lin25-45d7ca7cef76.mp3","lin26":"./media/lin26-e3ddd9ed66c8.mp3","lin27":"./media/lin27-f54536e4880e.mp3","lin28":"./media/lin28-0a2755ca06db.mp3","lin29":"./media/lin29-77f1516f4c9b.mp3","lin3":"./media/lin3-31eaa0cc8692.mp3","lin30":"./media/lin30-bfea11a09713.mp3","lin31":"./media/lin31-d10bcbff631d.mp3","lin32":"./media/lin32-4946bb0cf793.mp3","lin33":"./media/lin33-09c6be5952be.mp3","lin34":"./media/lin34-f0362632c8c4.mp3","lin35":"./media/lin35-b6e6f315a1a5.mp3","lin36":"./media/lin36-a10c2df6e43e.mp3","lin37":"./media/lin37-9f4a5eaff6e3.mp3","lin38":"./media/lin38-b36ce8e60791.mp3","lin39":"./media/lin39-ab9ef90c8ae3.mp3","lin4":"./media/lin4-95d0121b5b68.mp3","lin40":"./media/lin40-ab4e166f0ce5.mp3","lin41":"./media/lin41-5d9d81b9cbd9.mp3","lin42":"./media/lin42-cb4c16e0e21a.mp3","lin43":"./media/lin43-a402ce954fb2.mp3","lin44":"./media/lin44-48f5f24b057b.mp3","lin45":"./media/lin45-9a83ea17a4c3.mp3","lin46":"./media/lin46-66febacfea6d.mp3","lin47":"./media/lin47-364122995fdc.mp3","lin48":"./media/lin48-01812db2c53d.mp3","lin49":"./media/lin49-505507c55fa4.mp3","lin5":"./media/lin5-68be4711e972.mp3","lin50":"./media/lin50-eb44c254ae85.mp3","lin51":"./media/lin51-5c5be0f04664.mp3","lin52":"./media/lin52-72c4805b3534.mp3","lin53":"./media/lin53-08428fdb5ee3.mp3","lin54":"./media/lin54-37692e39d15d.mp3","lin55":"./media/lin55-23c4c1030800.mp3","lin56":"./media/lin56-16657eb8f908.mp3","lin57":"./media/lin57-e480281f4a8c.mp3","lin58":"./media/lin58-45ba3e1241f9.mp3","lin59":"./media/lin59-4dbff39aa3fc.mp3","lin6":"./media/lin6-91a0bc06c4e1.mp3","lin60":"./media/lin60-bbafac190165.mp3","lin61":"./media/lin61-bf40b67d6dcb.mp3","lin62":"./media/lin62-dfcd0588f495.mp3","lin63":"./media/lin63-8a11058fed54.mp3","lin64":"./media/lin64-5ebada9e86d1.mp3","lin65":"./media/lin65-6fadf35c8ba6.mp3","lin66":"./media/lin66-b90f27fa8530.mp3","lin67":"./media/lin67-6f5c673fa8e6.mp3","lin68":"./media/lin68-323617775831.mp3","lin69":"./media/lin69-18971432ad61.mp3","lin7":"./media/lin7-76ac7772a27f.mp3","lin70":"./media/lin70-41b2dad3e04c.mp3","lin71":"./media/lin71-8578048e807a.mp3","lin8":"./media/lin8-5e12c5d536c9.mp3","lin9":"./media/lin9-484dac9da998.mp3","artBed":"./media/artBed-d9f23d479b4b.jpg","artDock":"./media/artDock-e526b47b62dc.jpg","artHands":"./media/artHands-2607010b3621.jpg","artJiang":"./media/artJiang-62372c3431be.jpg","artLinks":"./media/artLinks-fd598a7ff904.jpg","artMemo":"./media/artMemo-47ce14c7124a.jpg","artPhoto":"./media/artPhoto-b8bb43b0b0f4.jpg","artRescue":"./media/artRescue-d2efad1030ed.jpg","artWideBed":"./media/artWideBed-b84f052fc32a.jpg","artWideMeeting":"./media/artWideMeeting-0939e766b5d9.jpg","dockOrbit":"./media/dockOrbit-8232b1d64cf6.mp4","inhale0":"./media/inhale0-ff21d16fbf35.mp3","inhale1":"./media/inhale1-7748277e6fae.mp3","metal0":"./media/metal0-6f28826517cf.mp3","metal1":"./media/metal1-c0a03d8074e6.mp3","metal2":"./media/metal2-236ca43e9a35.mp3","metal3":"./media/metal3-fa3562ddd4d1.mp3","metal4":"./media/metal4-393510131c35.mp3","metal5":"./media/metal5-d116d70f5960.mp3","metal6":"./media/metal6-202bb8272f66.mp3","metal7":"./media/metal7-64f436a29b80.mp3","v01":"./media/v01-5b58ed872746.mp3","v02":"./media/v02-4f380a4d50a3.mp3","v03":"./media/v03-1f1e4e4b4383.mp3","v04":"./media/v04-c95d917d3324.mp3","v05":"./media/v05-a25b275362be.mp3","v06":"./media/v06-03c498f3c842.mp3","v07":"./media/v07-fc4eefd6460a.mp3","v08":"./media/v08-761779f1cb68.mp3","v09":"./media/v09-538a677d958b.mp3","v10":"./media/v10-851afaa13836.mp3","v11":"./media/v11-991ae2e3a5d7.mp3","v12":"./media/v12-eb6a150b07e3.mp3","v13":"./media/v13-32c16f5919a6.mp3","v14":"./media/v14-a9779cddd30c.mp3","v15":"./media/v15-f55d612e8191.mp3","v16":"./media/v16-4122ff475fa1.mp3","v17":"./media/v17-b1a806265cc5.mp3","v18":"./media/v18-798e0294c1a8.mp3","v19":"./media/v19-df54347c01ee.mp3","v20":"./media/v20-f377203966a0.mp3","v21":"./media/v21-7beec9fa7be4.mp3","v22":"./media/v22-dc856fb59409.mp3","v23":"./media/v23-bb4a75c6bca4.mp3","v24":"./media/v24-431aa9287fdd.mp3","v25":"./media/v25-e0db3b88bf0a.mp3","v26":"./media/v26-e18c1594b6f8.mp3","v27":"./media/v27-54bd79bb212c.mp3","v28":"./media/v28-54531bd5fd06.mp3","v29":"./media/v29-c3c6c8493201.mp3","v30":"./media/v30-e33511e51bf6.mp3","v31":"./media/v31-04516a7f97f9.mp3","v32":"./media/v32-aa4adcb7d7f5.mp3","v33":"./media/v33-cb41820593ab.mp3","v34":"./media/v34-126e8268d4ee.mp3","v35":"./media/v35-18a057919542.mp3","v36":"./media/v36-d1a210379b78.mp3","v37":"./media/v37-c5eb7b024278.mp3","v38":"./media/v38-2631856ed9dc.mp3","v39":"./media/v39-fe5824820c5e.mp3","v40":"./media/v40-74f2e24a198c.mp3","v41":"./media/v41-0c0defceddc2.mp3","v42":"./media/v42-1de86d17fd39.mp3","v43":"./media/v43-d437ae97cec5.mp3","v44":"./media/v44-e47e37647f72.mp3","v45":"./media/v45-2297c4080fc7.mp3","v46":"./media/v46-0ccdddc90755.mp3","v47":"./media/v47-0237d2f6f637.mp3","v48":"./media/v48-6944085dfbc2.mp3","v49":"./media/v49-e2537c7e5a8f.mp3","v50":"./media/v50-e6d84ee08858.mp3","v51":"./media/v51-f47f335b581e.mp3","v52":"./media/v52-5ff76d82a95d.mp3","v53":"./media/v53-9b0c2dd40d29.mp3","v54":"./media/v54-659c9cecc7d6.mp3","v55":"./media/v55-8b0c0f9ba9ff.mp3","v56":"./media/v56-195f2d38d88e.mp3","v57":"./media/v57-594e336ff39a.mp3","v58":"./media/v58-35f7bed703b5.mp3","v59":"./media/v59-328c783dbff7.mp3","v60":"./media/v60-f165bb226fcb.mp3","v61":"./media/v61-923d0a9e3940.mp3","v62":"./media/v62-68711995151a.mp3","v63":"./media/v63-29b6d1cb4c8f.mp3","v64":"./media/v64-6c122d0cdf44.mp3","v65":"./media/v65-f1b9418a373b.mp3","v66":"./media/v66-67db36412772.mp3","v67":"./media/v67-9fa831184bab.mp3","v68":"./media/v68-b5f56cd28f97.mp3","v69":"./media/v69-9dbae98391b2.mp3","v70":"./media/v70-a8c115a12fed.mp3","v71":"./media/v71-94bb6f6326d6.mp3","v72":"./media/v72-b2255a4906b0.mp3","v73":"./media/v73-3a7ba84ed2a8.mp3","v74":"./media/v74-12c07cd5eca6.mp3","v75":"./media/v75-fe8be9b60324.mp3","v76":"./media/v76-c41c016e5d71.mp3","v77":"./media/v77-fb37ab49790e.mp3","v78":"./media/v78-b134a2a28c30.mp3","v79":"./media/v79-f6cd187092a9.mp3","v80":"./media/v80-5ff22cb94fb0.mp3","v81":"./media/v81-382ddfcd735e.mp3","v82":"./media/v82-ec577a3662d0.mp3","v83":"./media/v83-0346ab9441d5.mp3","v84":"./media/v84-397eb5c21cac.mp3","v85":"./media/v85-5750cafa156c.mp3","v86":"./media/v86-4efb803f6b27.mp3","wood0":"./media/wood0-f8448ce5099a.mp3","wood1":"./media/wood1-fef50b8a6ddf.mp3","wood2":"./media/wood2-2b1bcf7eba79.mp3","wood3":"./media/wood3-29b298ddf329.mp3","wood4":"./media/wood4-ddd3f8581d4a.mp3","wood5":"./media/wood5-2db2aca747c0.mp3","wood6":"./media/wood6-d32a94cf6fc6.mp3","wood7":"./media/wood7-6b941c5c771e.mp3"}</script>
+<script src="./flight-a5a70cf7f0f0.min.js" onerror="document.getElementById('loading').textContent='飞行系统加载失败，请检查网络后刷新页面。'"></script>
 </body></html>

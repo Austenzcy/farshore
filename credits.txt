@@ -1,4 +1,4 @@
-远岸 · V0.17　 /　 数据与素材署名
+远岸 · V0.18　 /　 数据与素材署名
 
 - 采用 [JPL Horizons](https://ssd-api.jpl.nasa.gov/doc/horizons.html) 在 2026 年 1 月 1 日 TDB 的密切轨道根数，按固定椭圆传播。船体采用单中心引力与分段圆锥曲线近似。初始星历、地球画面布光和游戏进度独立。小天体缺测质量、自转等存在估算。
 - [WGS 84](https://earth-info.nga.mil/?action=wgs84&dir=wgs84) 地球参数按平均球面近似。地形来自 [NASA Earth Observatory · Jesse Allen / GEBCO](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/)。地球昼夜、云层、海面、恒星背景和多颗行星纹理采用 [Solar System Scope](https://www.solarsystemscope.com/textures/) 的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 素材，做了缩放、提取通道、压缩、重着色及混合。
