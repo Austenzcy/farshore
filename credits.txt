@@ -1,9 +1,21 @@
-远岸 · V0.11　 /　 数据与素材署名
+远岸 · V0.17　 /　 数据与素材署名
 
 - 采用 [JPL Horizons](https://ssd-api.jpl.nasa.gov/doc/horizons.html) 在 2026 年 1 月 1 日 TDB 的密切轨道根数，按固定椭圆传播。船体采用单中心引力与分段圆锥曲线近似。初始星历、地球画面布光和游戏进度独立。小天体缺测质量、自转等存在估算。
 - [WGS 84](https://earth-info.nga.mil/?action=wgs84&dir=wgs84) 地球参数按平均球面近似。地形来自 [NASA Earth Observatory · Jesse Allen / GEBCO](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/)。地球昼夜、云层、海面、恒星背景和多颗行星纹理采用 [Solar System Scope](https://www.solarsystemscope.com/textures/) 的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 素材，做了缩放、提取通道、压缩、重着色及混合。
 - 轨道视角的月球来自 [NASA SVS · CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/)，火星高程来自 [MGS MOLA](https://pds-geosciences.wustl.edu/missions/mgs/megdr.html)。完整影像署名见下文。接地地形按坐标生成，局部岩块和建筑没有逐面碰撞。阻力、热流和损伤均为简化模型，上升脱离简化大气层后按真空处理。
 - 近邻星图取 [OpenStax Astronomy 附录 I](https://www.theexpertta.com/book-files/OpenStaxAstronomy/Openstax%20Astronomy%20Appendix%20I_pg1167%20-%201170.pdf#page=1) 的近似 J2000 赤道坐标与光年距离，双星在系统尺度合并。交互设计查阅了[星图操作资料](https://wikiwiki.jp/dsp/%E6%98%9F%E5%9B%B3)与[玩家缩放体验](https://steamcommunity.com/app/1366540/discussions/0/3109143950421126370/)。地图、模型和控制逻辑在本项目中实现。
+
+## 脚步和呼吸
+
+以下素材按 Creative Commons Zero 1.0 提供。短片段已做声道合并、滤波、音量平衡、淡入淡出和编码，程序实时选择片段并调节播放速度。
+
+- [RFCaldas · Steps boots on metal surface](https://freesound.org/people/RFCaldas/sounds/749711/) 用于站台和金属廊道。
+- [IENBA · Footsteps on wood floor](https://freesound.org/people/IENBA/sounds/485421/) 用于室内地板及鞋底触地细节。
+- [therisingorder · Normal soft breathing](https://freesound.org/people/therisingorder/sounds/265040/) 用于废弃区域的呼吸循环。
+
+[CC0 1.0 许可](https://creativecommons.org/publicdomain/zero/1.0/)
+
+十三号船坞影片使用项目原画及 HappyWan（https://www.happywan.cn/）生成。
 
 # 近景天体数据、制作与署名
 
